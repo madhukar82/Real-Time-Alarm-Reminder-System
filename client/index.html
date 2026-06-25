@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aegis | Smart Safety & Alarm System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i data-lucide="shield-check"></i> AEGIS
+            </div>
+            <div id="status-indicators">
+                <span id="sound-status" style="color:var(--text-muted); margin-right: 15px;"><i data-lucide="volume-x"></i> Audio Locked</span>
+                <span id="location-status"><i data-lucide="map-pin"></i> Tracking</span>
+                <span id="recording-status" style="display:none; color:var(--danger)"><i data-lucide="record"></i> REC</span>
+            </div>
+        </header>
+
+        <!-- Left Sidebar: Time & Alarms -->
+        <aside class="sidebar-left">
+            <div class="glass-panel clock-widget">
+                <div id="digital-clock">00:00:00</div>
+                <div id="date-display">Friday, May 1, 2026</div>
+            </div>
+
+            <div class="glass-panel">
+                <h3><i data-lucide="alarm-clock"></i> Set Alarm</h3>
+                <div class="controls" style="flex-direction: column;">
+                    <input type="time" id="alarm-time" class="btn btn-secondary" style="width: 100%;">
+                    <input type="text" id="alarm-label" placeholder="Alarm Label" class="btn btn-secondary" style="width: 100%;">
+                    <button id="add-alarm" class="btn btn-primary">Add Alarm</button>
+                </div>
+                <div id="alarm-container" class="alarm-list">
+                    <!-- Alarms will be injected here -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center: Camera Feed -->
+        <main class="main-content">
+            <div class="glass-panel camera-viewport" id="viewport">
+                <video id="webcam" autoplay playsinline muted></video>
+                <canvas id="motion-canvas" style="display:none;"></canvas>
+                <div class="camera-overlay"></div>
+                
+                <div style="position: absolute; bottom: 20px; right: 20px; display: flex; gap: 10px;">
+                    <button id="toggle-record" class="btn btn-secondary" title="Record"><i data-lucide="video"></i></button>
+                    <button id="capture-image" class="btn btn-secondary" title="Capture"><i data-lucide="camera"></i></button>
+                    <button id="toggle-night" class="btn btn-secondary" title="Night Mode"><i data-lucide="moon"></i></button>
+                </div>
+            </div>
+
+            <div class="glass-panel">
+                <h3><i data-lucide="activity"></i> System Logs</h3>
+                <div id="logs" style="height: 100px; overflow-y: auto; font-size: 12px; color: var(--text-muted);">
+                    <div>[System] Aegis initialized...</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar: Sensors & SOS -->
+        <aside class="sidebar-right">
+            <div class="glass-panel sensor-card">
+                <i data-lucide="thermometer" size="32"></i>
+                <span>Temperature</span>
+                <div id="temp-value" class="sensor-value">24°C</div>
+                <div id="temp-trend" style="font-size: 12px;">Stable</div>
+            </div>
+
+            <div class="glass-panel sensor-card">
+                <i data-lucide="eye" size="32"></i>
+                <span>Motion Detection</span>
+                <div id="motion-status" class="sensor-value" style="font-size: 18px; color: var(--success);">Clear</div>
+            </div>
+
+            <div class="glass-panel" style="flex-grow: 1;">
+                <h3><i data-lucide="map"></i> Location</h3>
+                <div id="location-data" style="font-size: 14px; margin-top: 10px;">
+                    <div>Lat: <span id="lat">--</span></div>
+                    <div>Lon: <span id="lon">--</span></div>
+                </div>
+                <div id="address-display" style="font-size: 12px; color: var(--text-muted); margin-top: 5px;">Fetching address...</div>
+            </div>
+
+            <button id="sos-trigger" class="sos-btn">
+                <i data-lucide="alert-triangle"></i> TRIGGER SOS
+            </button>
+        </aside>
+    </div>
+
+    <!-- Alarm Modal -->
+    <div id="alarm-modal" class="glass-panel" style="display:none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000; width: 400px; text-align: center; border-color: var(--accent);">
+        <h2 id="modal-alarm-time" style="font-size: 48px; color: var(--accent);">00:00</h2>
+        <h4 id="modal-alarm-label">Wake Up!</h4>
+        <div class="controls" style="justify-content: center; margin-top: 20px;">
+            <button id="snooze-btn" class="btn btn-secondary">Snooze (5m)</button>
+            <button id="dismiss-btn" class="btn btn-primary" style="background: var(--accent);">Dismiss</button>
+        </div>
+    </div>
+
+    <!-- Overlay for modal -->
+    <div id="modal-overlay" style="display:none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 999;"></div>
+
+    <script src="js/app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
